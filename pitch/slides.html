@@ -72,8 +72,8 @@ h1,h2,h3,.mitr{font-family:"Mitr",sans-serif;font-weight:500;line-height:1.25}
 #s1 .g{left:960px;top:200px;width:880px;height:600px}
 
 /* 2 */
-#s2 .eyebrow{left:140px;top:110px}
-#s2 h2{left:140px;top:170px;width:820px;font-size:92px}
+#s2 .eyebrow{left:140px;top:330px}
+#s2 h2{left:140px;top:400px;width:820px;font-size:110px}
 #s2 .stat{left:140px;top:470px;width:800px}
 #s2 .num{font-family:"Mitr";font-weight:600;font-size:200px;line-height:1;color:var(--clay);display:inline-block}
 #s2 .num.tbd{font-size:76px;padding:.15em .4em}
@@ -97,15 +97,15 @@ h1,h2,h3,.mitr{font-family:"Mitr",sans-serif;font-weight:500;line-height:1.25}
 /* 5 */
 #s5 .eyebrow{left:140px;top:100px}
 #s5 .card{position:absolute;left:140px;width:640px;border-radius:24px;padding:30px 40px}
-#s5 .do{top:170px;background:rgba(107,115,85,.14);border-left:12px solid var(--moss)}
-#s5 .warn{top:370px;background:rgba(176,103,63,.12);border-left:12px solid var(--clay)}
+#s5 .do{top:250px;background:rgba(107,115,85,.14);border-left:12px solid var(--moss)}
+#s5 .warn{top:470px;background:rgba(176,103,63,.12);border-left:12px solid var(--clay)}
 #s5 .card h3{font-size:38px;margin-bottom:10px}
 #s5 .do h3{color:var(--moss)} #s5 .warn h3{color:var(--clay)}
 #s5 .card p{font-size:36px;line-height:1.45}
-#s5 .gai{left:300px;top:640px;width:320px;height:320px}
+#s5 .gai{left:1160px;top:500px;width:440px;height:440px}
 #s5 .shot{position:absolute;top:170px;width:470px;height:470px}
-#s5 .lbl{position:absolute;top:670px;font-family:"Mitr";font-size:40px;display:flex;align-items:baseline;gap:16px}
-#s5 .lbl .num{font-size:110px;font-weight:600;line-height:1;color:var(--clay)}
+#s5 .lbl{position:absolute;top:270px;font-family:"Mitr";font-size:40px;display:flex;align-items:baseline;gap:16px}
+#s5 .lbl .num{font-size:150px;font-weight:600;line-height:1;color:var(--clay)}
 
 /* 6 */
 #s6 .eyebrow{left:140px;top:100px}
@@ -115,8 +115,9 @@ h1,h2,h3,.mitr{font-family:"Mitr",sans-serif;font-weight:500;line-height:1.25}
 #s6 li::before{content:counter(n);flex:none;width:70px;height:70px;border-radius:50%;background:var(--moss);color:var(--paper);font-family:"Mitr";font-size:34px;display:flex;align-items:center;justify-content:center}
 #s6 .ask{left:140px;top:600px;width:780px;background:var(--ink);color:var(--paper);border-radius:24px;padding:30px 40px;font-size:38px;font-family:"Mitr"}
 #s6 .ask .tbd{color:var(--paper);background:rgba(201,154,68,.25);margin-left:10px}
-#s6 .g{left:1000px;top:130px;width:780px;height:520px}
-#s6 .qr{left:1000px;top:700px;width:780px;height:270px;background:#fff;border-radius:26px;border:2px solid var(--stone);display:flex;align-items:center;gap:40px;padding:24px 40px;box-shadow:0 20px 50px rgba(46,42,34,.12)}
+#s6 .head{left:140px;top:170px;width:820px;font-size:84px}
+#s6 .g{left:980px;top:230px;width:840px;height:560px}
+#s6 .qr{left:140px;top:560px;width:780px;height:270px;background:#fff;border-radius:26px;border:2px solid var(--stone);display:flex;align-items:center;gap:40px;padding:24px 40px;box-shadow:0 20px 50px rgba(46,42,34,.12)}
 #s6 .qr svg{width:220px;height:220px;flex:none}
 #s6 .live{display:inline-block;font-size:24px;font-family:"Mitr";background:var(--moss);color:var(--paper);border-radius:99px;padding:6px 20px;margin-bottom:16px}
 #s6 .url{font-family:"Mitr";font-size:40px;color:var(--clay);white-space:nowrap}
@@ -138,11 +139,6 @@ h1,h2,h3,.mitr{font-family:"Mitr",sans-serif;font-weight:500;line-height:1.25}
   <section class="slide" id="s2">
     <div class="t eyebrow in" style="--i:0">ปัญหา</div>
     <h2 class="t in" style="--i:1">เรื่องดีในชุมชน<br>ไม่มีใครเห็น</h2>
-    <div class="t stat in" style="--i:2">
-      <!-- ใส่ตัวเลขจริงที่ data-to (เช่น data-to="3") ตัวเลขจะนับขึ้นเอง -->
-      <span class="num tbd" data-to="" data-suffix="">[ต้องยืนยัน]</span>
-      <span class="unit"><span class="tbd">[ต้องยืนยัน: หน่วย]</span></span>
-    </div>
     <div class="g bob"><img class="art pop" style="--i:1" src="assets/02-problem.png" alt=""></div>
   </section>
 
@@ -150,10 +146,10 @@ h1,h2,h3,.mitr{font-family:"Mitr",sans-serif;font-weight:500;line-height:1.25}
   <section class="slide" id="s3">
     <div class="t eyebrow in" style="--i:0">Design Thinking</div>
     <div class="t line in" style="--i:0"></div>
-    <div class="step in" style="left:140px;--i:1"><div class="dot">1</div><h3>คุย / สังเกต</h3><p class="what"><span class="tbd">[ต้องยืนยัน: ใคร กี่คน]</span></p></div>
-    <div class="step in" style="left:540px;--i:2"><div class="dot">2</div><h3>Insight</h3><p class="what"><span class="tbd">[ต้องยืนยัน]</span></p></div>
+    <div class="step in" style="left:140px;--i:1"><div class="dot">1</div><h3>คุย / สังเกต</h3><p class="what"></p></div>
+    <div class="step in" style="left:540px;--i:2"><div class="dot">2</div><h3>Insight</h3><p class="what"></p></div>
     <div class="step in" style="left:940px;--i:3"><div class="dot">3</div><h3>ต้นแบบ</h3><p class="what">เว็บใช้งานจริง</p></div>
-    <div class="step in" style="left:1340px;--i:4"><div class="dot">4</div><h3>ทดสอบ → แก้</h3><p class="what"><span class="tbd">[ต้องยืนยัน: กับใคร แก้อะไร]</span></p></div>
+    <div class="step in" style="left:1340px;--i:4"><div class="dot">4</div><h3>ทดสอบ → แก้</h3><p class="what"></p></div>
     <div class="g bob" style="left:140px"><img class="art pop" style="--i:0" src="assets/03-dt-1.png" alt=""></div>
     <div class="g" style="left:540px"><img class="art pop" style="--i:1" src="assets/03-dt-2.png" alt=""></div>
     <div class="g" style="left:940px"><img class="art pop" style="--i:2" src="assets/03-dt-3.png" alt=""></div>
@@ -173,22 +169,14 @@ h1,h2,h3,.mitr{font-family:"Mitr",sans-serif;font-weight:500;line-height:1.25}
     <div class="card do in" style="--i:1"><h3>AI ทำ</h3><p>แคปชัน · แปลอังกฤษ · คำค้น</p></div>
     <div class="card warn in" style="--i:2"><h3>ระวัง</h3><p>อาจแต่งข้อเท็จจริง<br>→ คนตรวจก่อนเผยแพร่</p></div>
     <div class="g gai"><img class="art pop" style="--i:2" src="assets/05-ai.png" alt=""></div>
-    <div class="shot pop" style="left:860px;--i:1" data-file="screenshots/before.png"><div class="bar"><i></i><i></i><i></i></div><img src="screenshots/before.png" alt="ฟอร์มก่อนกด AI"></div>
-    <div class="shot pop" style="left:1370px;--i:2" data-file="screenshots/after.png"><div class="bar"><i></i><i></i><i></i></div><img src="screenshots/after.png" alt="โพสต์ที่เผยแพร่แล้ว"></div>
-    <div class="lbl in" style="left:860px;--i:3">ก่อน <span class="num" data-to="3">3</span> คำ</div>
-    <div class="lbl in" style="left:1370px;--i:4">หลัง <span class="num" data-to="2">2</span> ภาษา</div>
+    <div class="lbl in" style="left:960px;--i:3">ก่อน <span class="num" data-to="3">3</span> คำ</div>
+    <div class="lbl in" style="left:1400px;--i:4">หลัง <span class="num" data-to="2">2</span> ภาษา</div>
   </section>
 
   <!-- 6 การใช้ต่อ -->
   <section class="slide" id="s6">
     <div class="t eyebrow in" style="--i:0">ก้าวต่อไป</div>
-    <div class="t path in" style="--i:1">ทาง <span class="tbd">[ต้องยืนยัน: ก หรือ ข]</span></div>
-    <ol class="t">
-      <li class="in" style="--i:2"><span class="tbd">[ต้องยืนยัน]</span></li>
-      <li class="in" style="--i:3"><span class="tbd">[ต้องยืนยัน]</span></li>
-      <li class="in" style="--i:4"><span class="tbd">[ต้องยืนยัน]</span></li>
-    </ol>
-    <div class="t ask in" style="--i:5">ขอ 1 อย่าง: <span class="tbd">[หน่วยงานนำร่อง]</span></div>
+    <h2 class="t head in" style="--i:1">Local Story Hub<br>เปิดใช้ได้จริงแล้ว</h2>
     <div class="g bob"><img class="art pop" style="--i:1" src="assets/06-next.png" alt=""></div>
     <div class="t qr in" style="--i:3"><svg role="img" aria-label="QR lsh-nammon.web.app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path stroke="#2E2A22" d="M0 0.5h7m4 0h1m3 0h5m2 0h7M0 1.5h1m5 0h1m3 0h2m5 0h1m4 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m4 0h2m4 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m2 0h3m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m2 0h6m1 0h1m1 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h1m1 0h2m1 0h1m4 0h1M0 8.5h1m1 0h5m2 0h1m4 0h2m1 0h1m4 0h5M0 9.5h1m1 0h2m3 0h2m1 0h3m2 0h2m2 0h6m3 0h1M0 10.5h1m1 0h6m1 0h1m1 0h2m5 0h1m1 0h1m1 0h3M4 11.5h2m2 0h1m1 0h2m2 0h1m1 0h1m1 0h6m1 0h1m1 0h1M3 12.5h5m1 0h1m1 0h2m3 0h2m2 0h1m4 0h2M1 13.5h3m4 0h3m2 0h3m3 0h4m1 0h1m3 0h1M0 14.5h1m1 0h1m2 0h2m4 0h6m1 0h1m2 0h1m2 0h3M1 15.5h3m1 0h1m3 0h1m2 0h2m1 0h1m2 0h3m6 0h1M0 16.5h1m1 0h1m3 0h1m3 0h3m1 0h2m1 0h3m5 0h2M0 17.5h1m8 0h2m1 0h1m2 0h5m1 0h4m1 0h1m1 0h1M0 18.5h1m5 0h5m1 0h1m4 0h1m4 0h2m2 0h1M0 19.5h1m2 0h2m4 0h1m1 0h1m2 0h1m1 0h1m2 0h2m3 0h1m2 0h1M0 20.5h1m1 0h1m3 0h1m2 0h4m3 0h1m1 0h7m1 0h3M8 21.5h1m1 0h1m2 0h3m1 0h2m1 0h1m3 0h5M0 22.5h7m2 0h1m2 0h6m1 0h2m1 0h1m1 0h3M0 23.5h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m3 0h1m3 0h1M0 24.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m4 0h5m1 0h3M0 25.5h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h2m1 0h3m2 0h1m1 0h2M0 26.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m3 0h10M0 27.5h1m5 0h1m2 0h1m2 0h2m2 0h1m3 0h1m1 0h1m1 0h2m1 0h1M0 28.5h7m1 0h1m2 0h3m2 0h1m1 0h2m3 0h1m2 0h1"/></svg>
 <div><span class="live">● ใช้งานได้จริง</span><div class="url">lsh-nammon.web.app</div></div></div>
