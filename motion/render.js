@@ -16,6 +16,7 @@ const OUT = path.join(__dirname, NAME + '.mp4');
   await page.evaluate(() => document.fonts.ready);
   const ok = await page.evaluate(() => document.fonts.check('700 80px Sarabun', 'ชุมชน'));
   if (!ok) throw new Error('Sarabun font did not load');
+  await page.waitForFunction(() => !window.imagesSettled || window.imagesSettled());
   const duration = await page.evaluate(() => window.DURATION);
   const total = Math.round(duration * FPS);
 

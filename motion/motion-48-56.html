@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Local Story Hub — ก่อน-หลัง 48–56s</title>
+<style>
+@font-face{font-family:'Sarabun';font-weight:400;src:url(fonts/Sarabun-Regular.ttf) format('truetype');}
+@font-face{font-family:'Sarabun';font-weight:600;src:url(fonts/Sarabun-SemiBold.ttf) format('truetype');}
+@font-face{font-family:'Sarabun';font-weight:700;src:url(fonts/Sarabun-Bold.ttf) format('truetype');}
+:root{
+  --paper:#F3EEE4; --sand:#E7DFCF; --stone:#C9BFAC; --bark:#8A7F6C;
+  --ink:#2E2A22; --clay:#B0673F; --moss:#6B7355; --ochre:#C99A44; --indigo:#4C5B62;
+}
+html,body{margin:0;background:#111;}
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:hidden;}
+#stage{position:relative;width:1920px;height:1080px;background:var(--paper);overflow:hidden;
+  font-family:'Sarabun',sans-serif;color:var(--ink);transform-origin:center center;flex:none;}
+.abs{position:absolute;}
+body.render{display:block;background:var(--paper);}
+body.render #stage{transform:none!important;}
+
+/* หน้าต่างเบราว์เซอร์ที่ใส่ภาพหน้าจอจริง */
+.win{background:#fff;border:2px solid var(--stone);border-radius:18px;overflow:hidden;
+  box-shadow:0 18px 40px rgba(46,42,34,.14);display:flex;flex-direction:column;}
+.win .bar{height:40px;flex:none;background:var(--sand);display:flex;align-items:center;gap:9px;padding:0 18px;}
+.win .bar i{width:13px;height:13px;border-radius:50%;background:var(--stone);display:block;}
+.win .shot{position:relative;flex:1;overflow:hidden;background:var(--sand);}
+.win .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:var(--pos,50% 0%);}
+.win .ph{position:absolute;inset:18px;border:3px dashed var(--stone);border-radius:12px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;color:var(--bark);font-size:30px;font-weight:600;text-align:center;}
+.win .ph small{font-size:22px;font-weight:400;}
+.win.loaded .ph{display:none;}
+
+#before{left:100px;top:110px;width:790px;height:720px;}
+#after{left:1030px;top:110px;width:790px;height:460px;}
+#after-en{left:1030px;top:600px;width:790px;height:230px;}
+
+.chip{top:872px;height:96px;display:flex;align-items:center;gap:18px;padding:0 40px;border-radius:48px;
+  font-size:52px;font-weight:700;white-space:nowrap;}
+#chip-before{left:100px;background:var(--sand);color:var(--bark);}
+#chip-after{left:1030px;background:var(--clay);color:#fff;}
+.chip .dot{opacity:.6;font-weight:400;}
+
+#divider{left:956px;top:110px;width:8px;height:858px;border-radius:4px;background:var(--clay);transform-origin:top center;}
+#arrow{left:916px;top:469px;width:88px;height:88px;border-radius:50%;background:var(--clay);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 24px rgba(176,103,63,.35);}
+#fadeout{inset:0;background:var(--paper);pointer-events:none;}
+#controls{position:fixed;left:16px;bottom:12px;color:#ddd;font:14px system-ui;}
+body.render #controls{display:none;}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="before" class="win abs"><div class="bar"><i></i><i></i><i></i></div>
+    <div class="shot"><img data-key="before" alt=""><div class="ph">ภาพหน้าจอ "ก่อน"<small>วางไฟล์ไว้ที่ motion/shots/before.png</small></div></div></div>
+  <div id="after" class="win abs"><div class="bar"><i></i><i></i><i></i></div>
+    <div class="shot"><img data-key="after" alt=""><div class="ph">ภาพหน้าจอ "หลัง" (การ์ดที่เผยแพร่แล้ว)<small>วางไฟล์ไว้ที่ motion/shots/after.png</small></div></div></div>
+  <div id="after-en" class="win abs"><div class="bar"><i></i><i></i><i></i></div>
+    <div class="shot"><img data-key="afterEn" alt=""><div class="ph">ภาพข้อความภาษาอังกฤษจาก AI<small>วางไฟล์ไว้ที่ motion/shots/after-en.png</small></div></div></div>
+
+  <div id="divider" class="abs"></div>
+  <div id="arrow" class="abs"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+
+  <div id="chip-before" class="chip abs">ก่อน <span class="dot">·</span> 3 คำ</div>
+  <div id="chip-after" class="chip abs">หลัง <span class="dot">·</span> โพสต์สองภาษา</div>
+  <div id="fadeout" class="abs"></div>
+</div>
+<div id="controls">Space = เล่น/หยุด · ←/→ = เลื่อน 0.5 วิ · <span id="tc"></span></div>
+
+<script>
+// ===== ตั้งค่าภาพหน้าจอ =====
+// src  : ไฟล์ภาพหน้าจอจริง (ภาพเต็มจอ 1920×1080 ก็ได้ ไม่ต้องครอปเอง)
+// pos  : จุดที่จะให้อยู่ในกรอบ (CSS object-position) เช่น '50% 40%' = กลางแนวนอน ค่อนลงมาจากบน 40%
+// zoom : ขยายภาพ (1 = พอดีกรอบ, 1.6 = ขยาย 1.6 เท่ารอบจุด pos) ใช้ครอปเข้าไปที่ส่วนสำคัญ
+const SHOTS = {
+  before: { src: 'shots/before.png',   pos: '50% 35%', zoom: 1.0 },
+  after:  { src: 'shots/after.png',    pos: '50% 25%', zoom: 1.0 },
+  afterEn:{ src: 'shots/after-en.png', pos: '50% 50%', zoom: 1.0 },
+};
+// ทดสอบโดยไม่ต้องแก้โค้ด: ใส่ใน URL ได้ เช่น ?before=ไฟล์.png&beforePos=30%25%2040%25&beforeZoom=1.8
+// (ใช้ได้กับ before / after / afterEn)
+const params = new URLSearchParams(location.search);
+
+const DURATION = 8;   // เวลาในไฟล์เริ่มที่ 0 = 0:48 ของคลิปเต็ม
+const $ = s => document.querySelector(s);
+const clamp = (v,a=0,b=1) => Math.min(b,Math.max(a,v));
+const prog = (t,a,b) => clamp((t-a)/(b-a));
+const easeOut = x => 1-Math.pow(1-x,3);
+const easeInOut = x => x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
+const backOut = x => { const c1=1.70158, c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); };
+
+const imgs = [...document.querySelectorAll('.shot img')];
+imgs.forEach(img => {
+  const k = img.dataset.key, cfg = Object.assign({}, SHOTS[k]);
+  if(params.get(k+'Pos')) cfg.pos = params.get(k+'Pos');
+  if(params.get(k+'Zoom')) cfg.zoom = +params.get(k+'Zoom');
+  img.style.objectPosition = cfg.pos;
+  img.style.setProperty('--pos', cfg.pos);
+  img.dataset.zoom = cfg.zoom;
+  img.onload = () => img.closest('.win').classList.add('loaded');
+  img.onerror = () => { img.style.display = 'none'; };
+  img.src = params.get(img.dataset.key) || cfg.src;
+});
+window.imagesSettled = () => imgs.every(i => i.complete);
+
+function setWin(el, p, dx=0, dy=0){
+  el.style.opacity = p;
+  el.style.transform = `translate(${(1-p)*dx}px, ${(1-p)*dy}px)`;
+}
+
+function render(t){
+  // ก่อน: เลื่อนเข้าจากซ้าย
+  const b = easeOut(prog(t,0.0,0.7));
+  setWin($('#before'), b, -80, 0);
+  const cb = easeOut(prog(t,0.4,0.9));
+  $('#chip-before').style.cssText = `opacity:${cb};transform:translateY(${(1-cb)*30}px)`;
+
+  // เส้นแบ่งยืดลงมา แล้วลูกศรเด้ง
+  const d = easeInOut(prog(t,1.3,1.9));
+  $('#divider').style.transform = `scaleY(${d})`;
+  const a = prog(t,1.8,2.3);
+  $('#arrow').style.transform = `scale(${a>0?backOut(a):0})`;
+
+  // หลัง: กวาดเผยจากซ้ายไปขวา
+  const w = easeInOut(prog(t,2.1,3.0));
+  [$('#after'), $('#chip-after')].forEach(el => {
+    el.style.clipPath = `inset(-60px ${(1-w)*100}% -60px -60px)`;
+    el.style.opacity = w>0?1:0;
+  });
+  const en = easeOut(prog(t,3.0,3.6));
+  setWin($('#after-en'), en, 0, 50);
+
+  // ภาพในกรอบขยายช้าๆ ตลอดช่วง ให้ภาพนิ่งดูมีชีวิต
+  imgs.forEach(img => {
+    const z = +img.dataset.zoom;
+    const drift = 1 + 0.035*prog(t,0,DURATION);
+    img.style.transform = `scale(${z*drift})`;
+  });
+
+  // จางเป็นพื้นกระดาษตอนท้าย ให้ต่อกับ motion 56–62 ที่เริ่มจากพื้นกระดาษเปล่า
+  $('#fadeout').style.opacity = easeInOut(prog(t,7.55,8.0));
+  $('#tc').textContent = t.toFixed(2)+' s (คลิปเต็ม '+(48+t).toFixed(2)+' s)';
+}
+
+window.seek = t => render(t);
+window.DURATION = DURATION;
+if(params.has('render')){
+  document.body.classList.add('render');
+  render(0);
+} else {
+  const fit = () => { const s = Math.min(innerWidth/1920, innerHeight/1080); $('#stage').style.transform = `scale(${s})`; };
+  addEventListener('resize', fit); fit();
+  let playing = true, t0 = performance.now(), cur = 0;
+  const loop = now => { if(playing){ cur = ((now - t0)/1000) % DURATION; render(cur);} requestAnimationFrame(loop); };
+  document.fonts.ready.then(() => { t0 = performance.now(); requestAnimationFrame(loop); });
+  addEventListener('keydown', e => {
+    if(e.code==='Space'){ playing = !playing; t0 = performance.now() - cur*1000; e.preventDefault(); }
+    if(e.code==='ArrowRight'||e.code==='ArrowLeft'){ cur = clamp(cur + (e.code==='ArrowRight'?.5:-.5),0,DURATION); t0 = performance.now()-cur*1000; render(cur); }
+  });
+}
+</script>
+</body>
+</html>
