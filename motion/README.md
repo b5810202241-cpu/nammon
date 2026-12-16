@@ -8,7 +8,8 @@
 | `motion-0-12.html`, `motion-48-56.html`, `motion-56-62.html` | ต้นฉบับที่แก้ได้ เปิดในเบราว์เซอร์เพื่อดูตัวอย่าง (Space = เล่น/หยุด, ←/→ = เลื่อนทีละ 0.5 วินาที) ต้องเปิดผ่าน local server หรือเปิดไฟล์ตรงจากโฟลเดอร์นี้ เพราะฟอนต์โหลดจาก `fonts/` |
 | `render.js` | เรนเดอร์ HTML เป็น MP4 ใหม่หลังแก้: `node render.js motion-0-12` (หรือ `motion-48-56`, `motion-56-62`) (ต้องมี Playwright และ ffmpeg) |
 | `shots/` | ที่วางภาพหน้าจอจริงสำหรับช่วง 48–56 |
-| `fonts/` | Sarabun (SIL Open Font License, ดู `OFL.txt`) ฟอนต์เดียวกับที่เว็บใช้ |
+| `fonts/` | Mitr (หัวข้อ) และ Anuphan (เนื้อหา) ใช้ในฉาก 0–12 และ 56–62 · Sarabun ใช้ใน 48–56 (ทั้งหมด SIL Open Font License, ดู `OFL*.txt`) |
+| `../pitch/assets/` | กราฟิกที่ฉาก 0–12 และ 56–62 ใช้ร่วมกับสไลด์ (`01-hero`, `02-problem`, `06-next`, `bg-shapes`) เปลี่ยนไฟล์ชื่อเดิมแล้วเรนเดอร์ใหม่ได้เลย |
 
 ## จังหวะภาพช่วง 0–12 (ตรงกับ storyboard.md และ voice.txt)
 
