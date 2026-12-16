@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Local Story Hub — motion 56–62s</title>
+<style>
+@font-face{font-family:'Sarabun';font-weight:400;src:url(fonts/Sarabun-Regular.ttf) format('truetype');}
+@font-face{font-family:'Sarabun';font-weight:600;src:url(fonts/Sarabun-SemiBold.ttf) format('truetype');}
+@font-face{font-family:'Sarabun';font-weight:700;src:url(fonts/Sarabun-Bold.ttf) format('truetype');}
+:root{
+  --paper:#F3EEE4; --sand:#E7DFCF; --stone:#C9BFAC; --bark:#8A7F6C;
+  --ink:#2E2A22; --clay:#B0673F; --moss:#6B7355; --ochre:#C99A44; --indigo:#4C5B62;
+}
+html,body{margin:0;background:#111;}
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:hidden;}
+#stage{position:relative;width:1920px;height:1080px;background:var(--paper);overflow:hidden;
+  font-family:'Sarabun',sans-serif;color:var(--ink);transform-origin:center center;flex:none;}
+.abs{position:absolute;}
+body.render{display:block;background:var(--paper);}
+body.render #stage{transform:none!important;}
+#village{left:0;bottom:0;width:1920px;height:320px;}
+#village path,#village circle{fill:none;stroke-linecap:round;stroke-linejoin:round;}
+#wordmark{left:0;top:290px;width:1920px;text-align:center;font-weight:700;font-size:170px;letter-spacing:-1px;line-height:1;}
+#wordmark span{display:inline-block;}
+#rule{left:735px;top:510px;width:450px;height:9px;border-radius:5px;background:var(--clay);transform-origin:center;}
+#url{left:0;top:590px;width:1920px;display:flex;justify-content:center;}
+#url .pill{display:flex;align-items:center;gap:22px;height:116px;padding:0 48px;background:#fff;border:2px solid var(--stone);
+  border-radius:58px;box-shadow:0 18px 40px rgba(46,42,34,.12);font-size:66px;font-weight:600;color:var(--indigo);
+  min-width:760px;box-sizing:border-box;}
+#urltext{white-space:pre;}
+#ucursor{width:4px;height:62px;background:var(--indigo);}
+#controls{position:fixed;left:16px;bottom:12px;color:#ddd;font:14px system-ui;}
+body.render #controls{display:none;}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- village line art -->
+  <svg id="village" class="abs" viewBox="0 100 1920 320">
+    <g stroke="#C9BFAC" stroke-width="5">
+      <path class="draw" d="M0 330 C 220 250, 420 250, 640 320 S 1060 380, 1280 300 S 1700 230, 1920 310"/>
+      <path class="draw" d="M0 380 C 300 340, 520 360, 820 390 S 1400 350, 1920 380"/>
+    </g>
+    <g stroke="#8A7F6C" stroke-width="5">
+      <!-- house 1 -->
+      <path class="draw" d="M120 300 L 120 230 L 190 180 L 260 230 L 260 300"/>
+      <path class="draw" d="M100 240 L 190 165 L 280 240"/>
+      <path class="draw" d="M175 300 L 175 255 L 205 255 L 205 300"/>
+      <!-- house 2 (stilt) -->
+      <path class="draw" d="M1420 250 L 1420 190 L 1550 190 L 1550 250 Z"/>
+      <path class="draw" d="M1395 200 L 1485 130 L 1575 200"/>
+      <path class="draw" d="M1440 250 L 1440 300 M 1530 250 L 1530 300"/>
+      <!-- house 3 -->
+      <path class="draw" d="M1660 280 L 1660 230 L 1720 195 L 1780 230 L 1780 280"/>
+      <path class="draw" d="M1645 238 L 1720 182 L 1795 238"/>
+    </g>
+    <g stroke="#6B7355" stroke-width="5">
+      <path class="draw" d="M340 310 L 340 250 M 340 270 C 300 250, 300 200, 340 180 C 380 200, 380 250, 340 270"/>
+      <path class="draw" d="M1330 300 L 1330 240 M 1330 260 C 1295 240, 1295 195, 1330 175 C 1365 195, 1365 240, 1330 260"/>
+      <path class="draw" d="M880 360 L 880 310 M 880 325 C 850 310, 850 270, 880 255 C 910 270, 910 310, 880 325"/>
+    </g>
+    <g stroke="#C99A44" stroke-width="5">
+      <circle class="draw" cx="1790" cy="160" r="40"/>
+    </g>
+  </svg>
+
+  <div id="wordmark" class="abs"><span>Local</span> <span>Story</span> <span style="color:var(--clay)">Hub</span></div>
+  <div id="rule" class="abs"></div>
+  <div id="url" class="abs"><div class="pill">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4C5B62" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+    <span id="urltext"></span><div id="ucursor"></div>
+  </div></div>
+</div>
+<div id="controls">Space = เล่น/หยุด · ←/→ = เลื่อน 0.5 วิ · <span id="tc"></span></div>
+
+<script>
+// เวลาในไฟล์นี้เริ่มที่ 0 = วินาทีที่ 56 ของคลิปเต็ม
+const DURATION = 6;
+const $ = s => document.querySelector(s);
+const clamp = (v,a=0,b=1) => Math.min(b,Math.max(a,v));
+const prog = (t,a,b) => clamp((t-a)/(b-a));
+const easeOut = x => 1-Math.pow(1-x,3);
+const easeInOut = x => x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
+const backOut = x => { const c1=1.70158, c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); };
+
+const draws = [...document.querySelectorAll('#village .draw')];
+draws.forEach(el => { const L = el.getTotalLength(); el.dataset.len = L; el.style.strokeDasharray = L; });
+const URL_TEXT = 'lsh-nammon.web.app';
+
+function render(t){
+  // หมู่บ้านวาดขึ้นจางๆ เป็นพื้นหลัง (เรียกภาพเปิดคลิปกลับมา)
+  draws.forEach((el,i) => {
+    const p = easeInOut(prog(t, 0.0 + i*0.03, 1.4 + i*0.03));
+    el.style.strokeDashoffset = el.dataset.len*(1-p);
+  });
+  $('#village').style.opacity = 0.45;
+
+  [...document.querySelectorAll('#wordmark span')].forEach((w,i) => {
+    const p = easeOut(prog(t, 0.15 + i*0.2, 0.85 + i*0.2));
+    w.style.opacity = p;
+    w.style.transform = `translateY(${(1-p)*60}px)`;
+  });
+  const rp = easeOut(prog(t,0.95,1.5));
+  $('#rule').style.transform = `scaleX(${rp})`;
+  $('#rule').style.opacity = rp>0?1:0;
+
+  const up = prog(t,1.3,1.8);
+  $('#url').style.opacity = clamp(up*2);
+  $('#url .pill').style.transform = `scale(${up>0?0.9+0.1*backOut(up):0.9})`;
+  const n = Math.round(URL_TEXT.length*prog(t,1.75,3.1));
+  $('#urltext').textContent = URL_TEXT.slice(0,n);
+  // เคอร์เซอร์กะพริบระหว่างพิมพ์ แล้วหายที่ 3.5 วิ — 3.8–6.0 ภาพนิ่งสนิท
+  $('#ucursor').style.opacity = (t>1.6 && t<3.5) ? ((t<1.75||t>3.1) ? (Math.floor(t/0.35)%2?0:1) : 1) : 0;
+  $('#ucursor').style.display = t>=3.5 ? 'none' : 'block';
+
+  $('#tc').textContent = t.toFixed(2)+' s (คลิปเต็ม '+(56+t).toFixed(2)+' s)';
+}
+
+window.seek = t => render(t);
+window.DURATION = DURATION;
+const params = new URLSearchParams(location.search);
+if(params.has('render')){
+  document.body.classList.add('render');
+  render(0);
+} else {
+  const fit = () => { const s = Math.min(innerWidth/1920, innerHeight/1080); $('#stage').style.transform = `scale(${s})`; };
+  addEventListener('resize', fit); fit();
+  let playing = true, t0 = performance.now(), cur = 0;
+  const loop = now => { if(playing){ cur = ((now - t0)/1000) % DURATION; render(cur);} requestAnimationFrame(loop); };
+  document.fonts.ready.then(() => { t0 = performance.now(); requestAnimationFrame(loop); });
+  addEventListener('keydown', e => {
+    if(e.code==='Space'){ playing = !playing; t0 = performance.now() - cur*1000; e.preventDefault(); }
+    if(e.code==='ArrowRight'||e.code==='ArrowLeft'){ cur = clamp(cur + (e.code==='ArrowRight'?.5:-.5),0,DURATION); t0 = performance.now()-cur*1000; render(cur); }
+  });
+}
+</script>
+</body>
+</html>

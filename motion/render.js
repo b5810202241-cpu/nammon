@@ -1,17 +1,18 @@
-// Render motion-0-12.html to MP4 (1920×1080, 30 fps, H.264) frame by frame.
-// Usage: node render.js [fps] [out.mp4]
+// Render a motion-*.html clip to MP4 (1920×1080, 30 fps, H.264) frame by frame.
+// Usage: node render.js [name] [fps]   e.g. node render.js motion-56-62   (default: motion-0-12)
 // Requires: Playwright (Chromium) + ffmpeg on PATH.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
 
-const FPS = Number(process.argv[2] || 30);
-const OUT = process.argv[3] || path.join(__dirname, 'motion-0-12.mp4');
+const NAME = (process.argv[2] || 'motion-0-12').replace(/\.(html|mp4)$/, '');
+const FPS = Number(process.argv[3] || 30);
+const OUT = path.join(__dirname, NAME + '.mp4');
 
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
-  await page.goto('file://' + path.join(__dirname, 'motion-0-12.html') + '?render=1');
+  await page.goto('file://' + path.join(__dirname, NAME + '.html') + '?render=1');
   await page.evaluate(() => document.fonts.ready);
   const ok = await page.evaluate(() => document.fonts.check('700 80px Sarabun', 'ชุมชน'));
   if (!ok) throw new Error('Sarabun font did not load');
