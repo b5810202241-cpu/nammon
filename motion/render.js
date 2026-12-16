@@ -1,0 +1,34 @@
+// Render motion-0-12.html to MP4 (1920×1080, 30 fps, H.264) frame by frame.
+// Usage: node render.js [fps] [out.mp4]
+// Requires: Playwright (Chromium) + ffmpeg on PATH.
+const { chromium } = require('playwright');
+const { spawn } = require('child_process');
+const path = require('path');
+
+const FPS = Number(process.argv[2] || 30);
+const OUT = process.argv[3] || path.join(__dirname, 'motion-0-12.mp4');
+
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  await page.goto('file://' + path.join(__dirname, 'motion-0-12.html') + '?render=1');
+  await page.evaluate(() => document.fonts.ready);
+  const ok = await page.evaluate(() => document.fonts.check('700 80px Sarabun', 'ชุมชน'));
+  if (!ok) throw new Error('Sarabun font did not load');
+  const duration = await page.evaluate(() => window.DURATION);
+  const total = Math.round(duration * FPS);
+
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
+    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'slow', '-movflags', '+faststart', OUT],
+    { stdio: ['pipe', 'inherit', 'inherit'] });
+
+  for (let i = 0; i < total; i++) {
+    await page.evaluate(t => window.seek(t), i / FPS);
+    const buf = await page.screenshot({ type: 'png' });
+    if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+  }
+  ff.stdin.end();
+  await new Promise((res, rej) => ff.on('close', c => (c === 0 ? res() : rej(new Error('ffmpeg exit ' + c)))));
+  await browser.close();
+  console.log(`wrote ${OUT} (${total} frames @ ${FPS} fps)`);
+})().catch(e => { console.error(e); process.exit(1); });
